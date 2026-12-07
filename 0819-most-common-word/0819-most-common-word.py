@@ -1,0 +1,10 @@
+import re
+from collections import Counter
+
+class Solution:
+    def mostCommonWord(self, paragraph: str, banned: list[str]) -> str:
+        words = re.findall(r'[a-z]+', paragraph.lower())
+        banned_set = set(banned)
+        words = [word for word in words if word not in banned_set]
+        count = Counter(words)
+        return count.most_common(1)[0][0]
